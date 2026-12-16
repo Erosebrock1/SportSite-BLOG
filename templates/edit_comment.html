@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4" style="max-width: 600px;">
+    <h3>Edit Comment</h3>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Comment</label>
+            <textarea name="content" class="form-control" rows="4" required>{{ comment.content }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="{{ url_for('admin_teams') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

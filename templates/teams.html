@@ -39,7 +39,7 @@
       src="{{ url_for('static', filename='images/' + team.image) }}"
       alt="{{ team.name }}"
     />
-    <p><strong>{{ team.name }}</strong> — {{ team.sport }}</p>
+    <p><strong><a href="{{ url_for('team_detail', id=team.id) }}">{{ team.name }}</a></strong> — {{ team.sport }}</p>
     <p>{{ team.stadium }}</p>
   </div>
   <hr />

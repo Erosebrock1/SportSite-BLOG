@@ -29,7 +29,16 @@
       <td>
         <img src="{{ url_for('static', filename='images/' + team.image) }}" alt="{{ team.name }}" width="80">
       </td>
-      <td>{{ team.comments }}</td>
+      <td>
+        {% for comment in team.comments %}
+          <div>
+            {{ comment.content }}
+            <a href="{{ url_for('admin_edit_comment', id=comment.id) }}">[Edit]</a>
+          </div>
+        {% else %}
+          <em>No comments</em>
+        {% endfor %}
+      </td>
       <td>{{ team.created_at }}</td>
       <td>
         <a href="{{ url_for('admin_teams_edit') }}?teamId={{ team.id }}"><button>Edit</button></a>
