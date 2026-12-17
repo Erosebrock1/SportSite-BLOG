@@ -8,6 +8,9 @@
       href="{{ url_for('static', filename='style.css') }}"
     />
   </head>
+  
+  {{ analytics }}
+
   <body>
     <h1>
       <a
@@ -21,7 +24,6 @@
 
     <div class="navigation">
   <a class="nav-link" href="{{ url_for('about') }}">About</a>
-  <a href="{{ url_for('portfolio') }}">Portfolio</a>
   <a href="{{ url_for('home') }}">Home</a>
   <a href="{{ url_for('teamsPage') }}">Teams</a>
   <a href="{{ url_for('admin_teams') }}">Admin</a>

@@ -5,82 +5,75 @@
 {% block content %}
 <div class="container my-5">
     <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-body">
-                    <h1 class="mb-4">About This Project</h1>
+        <div class="col-lg-9">
 
-                    <p>
-                        This site was built as my final project for class. It’s a 
-                        sports site where you can view/add your local teams, and leave 
-                        comments about each team that is added.
-                    </p>
+            <!-- About Section -->
+            <div class="card shadow-sm mb-5">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="mb-4 text-center" style="color: #0d6efd;">About This Project</h1>
 
-                    <h3>What I Built</h3>
-                    <p>
-                        The site uses Flask for the backend and Jinja2 for the templates. I used SQLAlchemy to store teams,
-                         users, and comments in a database. I also added a login system so users have to be signed in 
-                         to post comments and have the comment signed with their username.
-                    </p>
+                    <p class="lead">This site was built as my final project for class. It’s a sports site where you can view/add your local teams, and leave comments about each team that is added.</p>
 
-                    <h3>Challenges</h3>
-                    <p>
-                        Getting the comments tied to the correct user and making sure the admin pages were protected took the most work. 
-                        I also had to learn how to display usernames next to comments and fix template errors along the way.
-                    </p>
+                    <h3 class="mt-4">What I Built</h3>
+                    <p>The site uses Flask for the backend and Jinja2 for the templates. I used SQLAlchemy to store teams, users, and comments in a database. I also added a login system so users have to be signed in to post comments and have the comment signed with their username.</p>
 
-                    <h3>What’s Next</h3>
-                    <p>
-                        I’d like to keep improving the site by adding better styling, 
-                        more team information maybe find a way for teams to have automatically 
-                        updated logos, and Team stats. 
-                    </p>
+                    <h3 class="mt-4">Challenges</h3>
+                    <p>Getting the comments tied to the correct user and making sure the admin pages were protected took the most work. I also had to learn how to display usernames next to comments and fix template errors along the way.</p>
+
+                    <h3 class="mt-4">What’s Next</h3>
+                    <p>I’d like to keep improving the site by adding better styling, more team information, maybe find a way for teams to have automatically updated logos, and Team stats.</p>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
-<div class="container my-5">
-    <h1 class="mb-4">Portfolio</h1>
-    <p class="lead">This is my final project for CWEB1116 – Application Design I.</p>
 
-    <h2 class="mt-5 mb-3">Features</h2>
-    <div class="row">
-        <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Team Listings</h5>
-                    <p class="card-text">View and add local sports teams with logos, stadiums, and sport type.</p>
-                    <a href="{{ url_for('teamsPage') }}" class="btn btn-primary">View Teams</a>
+            <!-- Portfolio Section -->
+            <div class="text-center mb-5">
+                <h1 style="color: #0d6efd;">Portfolio</h1>
+                <p class="lead">This is my final project for CWEB1116 – Application Design I.</p>
+            </div>
+
+            <h2 class="text-center mb-4">Features</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">Team Listings</h5>
+                            <p class="card-text">View and add local sports teams with logos, stadiums, and sport type.</p>
+                            <a href="{{ url_for('teamsPage') }}" class="btn btn-primary">View Teams</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">Comments & Login</h5>
+                            <p class="card-text">Users can register, log in, and leave comments on team pages.</p>
+                            <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">Admin Panel</h5>
+                            <p class="card-text">Admins can edit or delete teams and comments.</p>
+                            <a href="{{ url_for('admin_teams') }}" class="btn btn-primary">Admin</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h5 class="card-title">About Page</h5>
+                            <p class="card-text">Information about the project and its purpose.</p>
+                            <a href="{{ url_for('about') }}" class="btn btn-primary">About</a>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Comments & Login</h5>
-                    <p class="card-text">Users can register, log in, and leave comments on team pages.</p>
-                    <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Admin Panel</h5>
-                    <p class="card-text">Admins can edit or delete teams and comments.</p>
-                    <a href="{{ url_for('admin_teams') }}" class="btn btn-primary">Admin</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">About Page</h5>
-                    <p class="card-text">Information about the project and its purpose.</p>
-                    <a href="{{ url_for('about') }}" class="btn btn-primary">About</a>
-                </div>
-            </div>
+
         </div>
     </div>
 </div>
