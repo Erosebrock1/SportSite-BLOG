@@ -1,19 +1,22 @@
-# SportSiteV2
+# SportSite-BLOG
 
-A Flask sports site for Minnesota teams with admin features.
+A Flask sports site for Minnesota teams with comments, login, and admin features.
 
 ## Features
 - Home page
 - Teams page with form to add teams (including logo upload)
-- Admin page to view, edit, and delete teams
+- Team detail pages with comments
+- User registration and login (comments are tied to the logged-in user)
+- Admin page to view, edit, and delete teams and comments
+- About page
 - Database storage with SQLAlchemy
 
 ## Setup
 
 1. Clone the repo
-   ```bash
-   git clone https://github.com/Erosebrock1/SportSiteV2.git
-   cd SportSiteV2
+   bash
+   git clone https://github.com/Erosebrock1/SportSite-BLOG.git
+   cd SportSite-BLOG
    ```
 
 2. Create and activate a virtual environment
@@ -38,10 +41,12 @@ A Flask sports site for Minnesota teams with admin features.
    ```
 
 ## Pages
-- `/` — Home
-- `/teams` — View and add teams
-- `/admin/teams` — Admin panel
+- / — Home
+- /teams — View and add teams
+- /admin/teams — Admin panel
+- /about — About page
 
 ## Notes
-- Team images go in `static/images/`
-- Database file is created automatically in `instance/`
+- Team images go in static/images/
+- Database file is created automatically in instance/
+- You must be logged in to post comments
