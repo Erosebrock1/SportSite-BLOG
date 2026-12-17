@@ -9,15 +9,9 @@
             <div class="card team-card">
                 <div class="card-body text-center">
 
-
-
-
                     <h2 class="card-title mb-3">{{ team.name }}</h2>
                     <p class="mb-1"><strong>Sport:</strong> {{ team.sport }}</p>
                     <p class="mb-3"><strong>Stadium:</strong> {{ team.stadium }}</p>
-
-
-
 
                     {% if team.image %}
                     <img src="{{ url_for('static', filename='images/' + team.image) }}" 
@@ -25,42 +19,28 @@
                          class="img-fluid team-logo">
                     {% endif %}
 
-
-
                     <hr class="my-4">
 
-
-
-
                     <h5 class="text-start">Comments</h5>
-{% if team.comments %}
-    {% for comment in team.comments %}
-        <div class="comments-box mb-3">
-            <small class="text-muted">{{ comment.created_at.strftime('%B %d, %Y') }}</small>
-            <p class="mb-0 mt-1">{{ comment.content }}</p>
-        </div>
-    {% endfor %}
-{% else %}
-    <p class="text-muted text-start">No comments yet.</p>
-{% endif %}
+                    
+                    {% for comment in team.comments %}
+                    <div class="comment text-start mb-3">
+                        <strong>{{ comment.user.username }}</strong>
+                        <span class="text-muted"> — {{ comment.created_at.strftime('%b %d, %Y') }}</span>
+                        <p class="mb-0">{{ comment.content }}</p>
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-start">No comments yet.</p>
+                    {% endfor %}
 
-
-
-
-
-
-                    <h5 class="text-start">Leave a Comment</h5>
+                    <h5 class="text-start mt-4">Leave a Comment</h5>
                     <form method="POST" class="comment-form text-start">
                         <div class="mb-3">
                             <textarea name="comment" rows="3" class="form-control" placeholder="Write a comment..." required></textarea>
                         </div>
                         <button type="submit" class="btn btn-success">Post Comment</button>
-
-
-
-
-
                     </form>
+
                 </div>
             </div>
         </div>

@@ -1,12 +1,6 @@
-{% extends 'base.html' %}
-
-{% block content %}
+{% extends 'base.html' %} {% block content %}
 <div class="container">
   <h2>Admin Teams</h2>
-
-  <p>
-    <a href="{{ url_for('admin_teams_append_comments') }}"><button>Append Comments</button></a>
-  </p>
 
   <table>
     <tr>
@@ -27,25 +21,39 @@
       <td>{{ team.sport }}</td>
       <td>{{ team.stadium }}</td>
       <td>
-        <img src="{{ url_for('static', filename='images/' + team.image) }}" alt="{{ team.name }}" width="80">
+        <img
+          src="{{ url_for('static', filename='images/' + team.image) }}"
+          alt="{{ team.name }}"
+          width="80"
+        />
       </td>
       <td>
         {% for comment in team.comments %}
-          <div>
-            {{ comment.content }}
-            <a href="{{ url_for('admin_edit_comment', id=comment.id) }}">[Edit]</a>
-          </div>
+        <div>
+          {{ comment.content }}
+          <a href="{{ url_for('admin_edit_comment', id=comment.id) }}">[Edit]</a>
+          <form
+            method="POST"
+            action="{{ url_for('admin_delete_comment') }}"
+            style="display: inline"
+          >
+            <input type="hidden" name="commentId" value="{{ comment.id }}" />
+            <button type="submit">Delete</button>
+          </form>
+        </div>
         {% else %}
-          <em>No comments</em>
+        <em>No comments</em>
         {% endfor %}
       </td>
       <td>{{ team.created_at }}</td>
       <td>
-        <a href="{{ url_for('admin_teams_edit') }}?teamId={{ team.id }}"><button>Edit</button></a>
+        <a href="{{ url_for('admin_teams_edit') }}?teamId={{ team.id }}"
+          ><button>Edit</button></a
+        >
       </td>
       <td>
         <form method="POST" action="{{ url_for('admin_teams_delete_button') }}">
-          <input type="hidden" name="teamId" value="{{ team.id }}">
+          <input type="hidden" name="teamId" value="{{ team.id }}" />
           <button type="submit">Delete</button>
         </form>
       </td>

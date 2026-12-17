@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="mb-4">About This Project</h1>
+
+                    <p>
+                        This site was built as my final project for class. It’s a 
+                        sports site where you can view/add your local teams, and leave 
+                        comments about each team that is added.
+                    </p>
+
+                    <h3>What I Built</h3>
+                    <p>
+                        The site uses Flask for the backend and Jinja2 for the templates. I used SQLAlchemy to store teams,
+                         users, and comments in a database. I also added a login system so users have to be signed in 
+                         to post comments and have the comment signed with their username.
+                    </p>
+
+                    <h3>Challenges</h3>
+                    <p>
+                        Getting the comments tied to the correct user and making sure the admin pages were protected took the most work. 
+                        I also had to learn how to display usernames next to comments and fix template errors along the way.
+                    </p>
+
+                    <h3>What’s Next</h3>
+                    <p>
+                        I’d like to keep improving the site by adding better styling, 
+                        more team information maybe find a way for teams to have automatically 
+                        updated logos, and Team stats. 
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
