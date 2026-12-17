@@ -4,11 +4,9 @@ from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timezone
 from flask_login import UserMixin, LoginManager, login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
-from flask_analytics import Analytics
+
 
 app = Flask(__name__)
-app = Flask(__name__)
-Analytics(app)
 app.secret_key = 'top-secret'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///teams.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
