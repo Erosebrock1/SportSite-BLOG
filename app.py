@@ -96,6 +96,8 @@ def logout():
 def about():
     return render_template('about.html')
 
+
+
 # ==================== TEAM ROUTES ====================
 @app.route("/")
 def home():

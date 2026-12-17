@@ -40,4 +40,48 @@
         </div>
     </div>
 </div>
+<div class="container my-5">
+    <h1 class="mb-4">Portfolio</h1>
+    <p class="lead">This is my final project for CWEB1116 – Application Design I.</p>
+
+    <h2 class="mt-5 mb-3">Features</h2>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Team Listings</h5>
+                    <p class="card-text">View and add local sports teams with logos, stadiums, and sport type.</p>
+                    <a href="{{ url_for('teamsPage') }}" class="btn btn-primary">View Teams</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Comments & Login</h5>
+                    <p class="card-text">Users can register, log in, and leave comments on team pages.</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Admin Panel</h5>
+                    <p class="card-text">Admins can edit or delete teams and comments.</p>
+                    <a href="{{ url_for('admin_teams') }}" class="btn btn-primary">Admin</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">About Page</h5>
+                    <p class="card-text">Information about the project and its purpose.</p>
+                    <a href="{{ url_for('about') }}" class="btn btn-primary">About</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

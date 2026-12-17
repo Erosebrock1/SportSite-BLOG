@@ -20,18 +20,19 @@
     {% block content %} {% endblock %}
 
     <div class="navigation">
-      <a class="nav-link" href="{{ url_for('about') }}">About</a>
-      <a href="{{ url_for('home') }}">Home</a>
-      <a href="{{ url_for('teamsPage') }}">Teams</a>
-      <a href="{{ url_for('admin_teams') }}">Admin</a>
+  <a class="nav-link" href="{{ url_for('about') }}">About</a>
+  <a href="{{ url_for('portfolio') }}">Portfolio</a>
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="{{ url_for('teamsPage') }}">Teams</a>
+  <a href="{{ url_for('admin_teams') }}">Admin</a>
 
-      {% if current_user.is_authenticated %}
-        <span>Hi, {{ current_user.username }}</span>
-        <a href="{{ url_for('logout') }}">Logout</a>
-      {% else %}
-        <a href="{{ url_for('login') }}">Login</a>
-        <a href="{{ url_for('register') }}">Register</a>
-      {% endif %}
-    </div>
+  {% if current_user.is_authenticated %}
+    <span>Hi, {{ current_user.username }}</span>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('register') }}">Register</a>
+  {% endif %}
+</div>
   </body>
 </html>
